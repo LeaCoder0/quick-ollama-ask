@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Resolve symlinks so this works from ~/user/bin or any other PATH entry.
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+PROJECT_DIR="$(cd -P "$(dirname "$SOURCE")/.." >/dev/null 2>&1 && pwd)"
+exec python3 "$PROJECT_DIR/src/quick_ollama_ask.py" "$@"
